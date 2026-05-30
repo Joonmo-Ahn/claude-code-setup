@@ -1,0 +1,16 @@
+# 민감/개인 파일이 실수로 올라가지 않도록 차단
+*.local            # 단, settings.local.json은 권한 설정뿐이라 아래에서 예외 처리
+.env
+.env.*
+*.key
+*.pem
+secrets*
+**/credentials*
+history.jsonl
+sessions/
+shell-snapshots/
+stats-cache.json
+*.log
+
+# settings.local.json은 권한 목록만 담겨 안전하므로 추적 허용
+!settings.local.json

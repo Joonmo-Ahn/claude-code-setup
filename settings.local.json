@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh pr:*)",
+      "WebSearch",
+      "WebFetch(domain:www.swebench.com)",
+      "WebFetch(domain:www.codeant.ai)",
+      "WebFetch(domain:benchlm.ai)",
+      "Bash(gh auth *)",
+      "Bash(git config *)"
+    ]
+  }
+}
