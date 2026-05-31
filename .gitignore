@@ -1,5 +1,6 @@
 # 민감/개인 파일이 실수로 올라가지 않도록 차단
-*.local            # 단, settings.local.json은 권한 설정뿐이라 아래에서 예외 처리
+# (gitignore 는 같은 줄 끝 주석을 지원하지 않으므로 주석은 항상 별도 줄에)
+*.local
 .env
 .env.*
 *.key
@@ -12,5 +13,5 @@ shell-snapshots/
 stats-cache.json
 *.log
 
-# settings.local.json은 권한 목록만 담겨 안전하므로 추적 허용
-!settings.local.json
+# settings.local.json 은 .json 으로 끝나 위 *.local 에 매칭되지 않으므로 별도 예외가 필요 없다.
+# (권한 목록만 담겨 안전하며 그대로 추적된다)

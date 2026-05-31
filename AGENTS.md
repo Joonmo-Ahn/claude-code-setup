@@ -1,6 +1,8 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+이 파일은 이 저장소에서 작업하는 AI 코딩 에이전트(Claude Code, Codex, Antigravity 등)에게
+지침을 제공한다. `AGENTS.md` 가 단일 원본이며, `CLAUDE.md` 는 이 파일을 가리키는 심볼릭 링크다
+(자세한 구성은 `docs/multi-tool-agent-config.md` 참고).
 
 ## 이 레포의 성격
 
@@ -32,7 +34,8 @@ cp commands/*.md ~/.claude/commands/        # 슬래시 명령어 활성화
 ## settings.local.json
 
 `permissions.allow` 목록만 담는다. 자동 허용할 도구 패턴(`Bash(gh pr:*)` 등)을 추가하는 곳.
-민감 정보가 아니라 안전하므로 `.gitignore`의 `*.local` 규칙에서 예외 처리되어 추적된다.
+권한 목록만 들어 민감 정보가 아니므로 커밋한다 (어떤 `.gitignore` 규칙도 이 파일을 제외하지 않는다 —
+`*.local` 은 이름이 `.local` 로 끝나는 파일에만 매칭되며, `settings.local.json` 은 `.json` 으로 끝난다).
 
 ## 불변 제약
 
