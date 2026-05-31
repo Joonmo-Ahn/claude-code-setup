@@ -13,5 +13,8 @@ shell-snapshots/
 stats-cache.json
 *.log
 
+# macOS 디렉터리 메타데이터 (불필요)
+.DS_Store
+
 # settings.local.json 은 .json 으로 끝나 위 *.local 에 매칭되지 않으므로 별도 예외가 필요 없다.
 # (권한 목록만 담겨 안전하며 그대로 추적된다)
