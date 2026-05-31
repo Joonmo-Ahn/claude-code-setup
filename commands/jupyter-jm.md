@@ -1,6 +1,7 @@
 ---
 description: 실제 주피터 노트북 셀처럼 셀 단위로 쪼개어 코드 작성
 argument-hint: [작성할 코드 설명 또는 참고 코드]
+disable-model-invocation: true   # 명시 호출(/jupyter-jm) 시에만 적용, 자동 발동 금지
 ---
 
 다음 원칙에 따라, 마치 주피터 노트북처럼 코드를 셀 단위로 쪼개어 작성하라.

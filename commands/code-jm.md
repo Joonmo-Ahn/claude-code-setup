@@ -1,6 +1,7 @@
 ---
 description: 억지로 줄이지 않되 최대한 간결하고 짧은 코드 스타일
 argument-hint: [작성할 코드 설명 또는 참고 코드]
+disable-model-invocation: true   # 명시 호출(/code-jm) 시에만 적용, 자동 발동 금지
 ---
 
 다음 원칙에 따라 코드를 작성하라.

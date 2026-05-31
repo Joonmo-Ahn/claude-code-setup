@@ -28,8 +28,11 @@ cp commands/*.md ~/.claude/commands/        # 슬래시 명령어 활성화
 | `/short-jm`   | 주피터 셀 하나 크기로 제한하되 **쪼개지는 않음** |
 | `/code-jm`    | 셀 크기에 억지로 맞추지 않고 **자연스럽게 최대한 간결** |
 
-명령어 파일 형식: frontmatter(`description`, `argument-hint`) + 본문 지침 + 끝에 `$ARGUMENTS`.
-이들은 **명시 호출 시에만** 적용되며 자동 발동하지 않는다 (스킬과의 핵심 차이).
+명령어 파일 형식: frontmatter(`description`, `argument-hint`, `disable-model-invocation`) +
+본문 지침 + 끝에 `$ARGUMENTS`. v2.1.3(2026-01-24)부터 슬래시 명령어와 스킬은 하나의
+시스템으로 병합되어, 기본값에서는 `description` 기반으로 모델이 **자동 발동**할 수 있다.
+이 세 명령어는 `disable-model-invocation: true` 로 자동 발동을 차단해, 사용자가
+`/code-jm` 처럼 **명시 호출할 때만** 적용된다. 배경은 `docs/slash-commands-and-skills.md` 참고.
 
 ## settings.local.json
 

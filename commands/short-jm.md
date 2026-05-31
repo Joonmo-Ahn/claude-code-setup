@@ -1,6 +1,7 @@
 ---
 description: 주피터 셀 하나에 들어갈 만큼 짧고 간결한 코드 스타일
 argument-hint: [작성할 코드 설명 또는 참고 코드]
+disable-model-invocation: true   # 명시 호출(/short-jm) 시에만 적용, 자동 발동 금지
 ---
 
 다음 원칙에 따라 코드를 작성하라.
