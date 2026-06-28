@@ -10,11 +10,15 @@
 여기 든 파일들은 `~/.claude/` 로 복사되어야 실제로 동작한다 — 이 레포 안에서는 활성화되지 않는다.
 따라서 "이 레포에서 코드를 실행한다"가 아니라 "설정 산출물을 작성·검증해 배포한다"가 작업 모델이다.
 
-배포 흐름:
+배포 흐름 (`install.sh` 가 멱등 배포):
 ```bash
-cp commands/*.md ~/.claude/commands/        # 슬래시 명령어 활성화
-# settings.local.json 은 ~/.claude/settings.local.json 에 필요한 부분만 병합
+./install.sh                                  # ~/.claude 로 commands·skills·agents 일괄 배포
+CLAUDE_CONFIG_DIR=~/.claude-1 ./install.sh    # 다른 계정으로 배포 (멀티 계정)
+# settings.local.json / settings.json 은 계정마다 달라 자동 배포하지 않는다 — 필요한 부분만 직접 병합
 ```
+
+레포가 관리하는 산출물 전체 목록은 `INDEX.md` 에 한 줄씩 정리돼 있다. 새 산출물을 추가하면
+`INDEX.md` 에도 한 줄 더한다(세부 변경 사유는 git 커밋 메시지가 담당).
 
 ## 슬래시 명령어 (`commands/`)
 
@@ -34,11 +38,26 @@ cp commands/*.md ~/.claude/commands/        # 슬래시 명령어 활성화
 이 세 명령어는 `disable-model-invocation: true` 로 자동 발동을 차단해, 사용자가
 `/code-jm` 처럼 **명시 호출할 때만** 적용된다. 배경은 `docs/slash-commands-and-skills.md` 참고.
 
-## settings.local.json
+## 스킬 (`skills/`) · 서브에이전트 (`agents/`)
 
-`permissions.allow` 목록만 담는다. 자동 허용할 도구 패턴(`Bash(gh pr:*)` 등)을 추가하는 곳.
-권한 목록만 들어 민감 정보가 아니므로 커밋한다 (어떤 `.gitignore` 규칙도 이 파일을 제외하지 않는다 —
-`*.local` 은 이름이 `.local` 로 끝나는 파일에만 매칭되며, `settings.local.json` 은 `.json` 으로 끝난다).
+- **스킬** (`skills/<name>/SKILL.md`): v2.1.3 병합 이후 슬래시 명령어와 **같은 체계**다 — `/name`
+  호출 + 기본값에선 자동 발동 가능. 발동 의도는 frontmatter(`disable-model-invocation`,
+  `user-invocable`)로 명시한다. 작성 규약은 `skills/README.md`.
+- **서브에이전트** (`agents/<name>.md`): 전용 도구·프롬프트를 가진 위임 대상. `description` 첫
+  문장이 위임 트리거이고, `tools` 는 최소 권한으로 준다. 작성 규약은 `agents/README.md`.
+- **외부 스킬**(직접 작성 아님, 예: `humanizer`)은 레포에 복사하지 않고 출처·버전을
+  `docs/external-skills.md` 에 기록한다.
+
+## settings (`settings.local.json` · `settings.template.json`)
+
+`settings.local.json` 은 `permissions.allow` 목록만 담는다. 자동 허용할 도구 패턴(`Bash(gh pr:*)` 등)을
+추가하는 곳. 권한 목록만 들어 민감 정보가 아니므로 커밋한다 (어떤 `.gitignore` 규칙도 이 파일을
+제외하지 않는다 — `*.local` 은 이름이 `.local` 로 끝나는 파일에만 매칭되며, `settings.local.json` 은
+`.json` 으로 끝난다).
+
+`settings.template.json` 은 메인 `settings.json`(theme·model·env·hooks·statusLine 등)의 **민감값 제거
+템플릿**이다. 주석(`//` 키)을 포함하므로 그대로 복사하지 말고, 필요한 키만 골라 실제 `settings.json` 에
+병합한다. **토큰·oauthAccount·apiKey 등은 절대 이 레포에 커밋하지 않는다.**
 
 ## 불변 제약
 
